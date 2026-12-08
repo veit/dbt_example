@@ -68,3 +68,12 @@ jobs:
         echo "## dbt run summary" >> $GITHUB_STEP_SUMMARY
         echo "- Models run: $(dbt ls --select path:models | wc -l)" >> $GITHUB_STEP_SUMMARY
         echo "- Tests passed: $(dbt test --store-failures | grep -c PASS)" >> $GITHUB_STEP_SUMMARY
+
+    # Store dbt documentation and lineage
+    - name: Upload dbt artifacts
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: dbt-artifacts
+        path: |
+          target/manifest.json
+          target/catalog.json
