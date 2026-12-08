@@ -59,3 +59,12 @@ jobs:
         text: 'dbt runs completed with status: ${{ job.status }}'
       env:
         SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+    # Monitoring and Observability
+
+    # Provide visibilty for your dbt model test
+    - name: Generate run summary
+      run: |
+        echo "## dbt run summary" >> $GITHUB_STEP_SUMMARY
+        echo "- Models run: $(dbt ls --select path:models | wc -l)" >> $GITHUB_STEP_SUMMARY
+        echo "- Tests passed: $(dbt test --store-failures | grep -c PASS)" >> $GITHUB_STEP_SUMMARY
