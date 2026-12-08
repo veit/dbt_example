@@ -29,6 +29,14 @@ jobs:
         mkdir -p ~/.dbt
         echo "${{ secrets.DBT_PROFILES }}" > ~/.dbt/profiles.yml
 
+    - name: Cache dbt artifacts
+      uses: actions/cache@v6.1.0
+      with:
+        path: |
+          target/
+          dbt_packages/
+        key: dbt-${{ hashFiles('dbt_project.yml', 'packages.yml') }}
+
     - name: dbt debug
       run: dbt debug
 
