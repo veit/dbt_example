@@ -35,8 +35,10 @@ jobs:
     - name: dbt deps
       run: dbt deps
 
-    - name: dbt run
-      run: dbt run
+    # Run only changed models using dbt’s state comparison
+    - name: dbt run (modified models only)
+      run: |
+        dbt run --select state:modified+ --defer --state ./prod-artifacts
 
     - name: dbt test
       run: dbt test
