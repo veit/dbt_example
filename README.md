@@ -2,6 +2,15 @@
 
 This is an example project for dbt.
 
+## Installation
+
+```console
+git clone https://github.com/veit/dbt_example.git
+cd dbt_example
+uv sync --frozen
+uv run dbt
+```
+
 ## Getting started
 
 1. Set up your database connection in `~/.dbt/profiles.yml`.
